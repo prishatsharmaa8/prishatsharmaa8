@@ -1,153 +1,130 @@
-<svg width="900" height="356" viewBox="0 0 900 356" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="334" viewBox="0 0 900 334" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>
-      .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
-      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
-      @keyframes flow {
-        0% { stroke-dashoffset: 48; }
-        100% { stroke-dashoffset: 0; }
+      :root {
+        --paper: #0f0c18;
+        --paper-2: #161222;
+        --ink: #f5f2f8;
+        --ink-2: #cfc9dc;
+        --muted: #9890aa;
+        --rule: #2d273c;
+        --rule-2: #463d5c;
+        --rule-blueprint: rgba(245, 242, 248, 0.045);
+        --accent: #eda847;
+        --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+        --font-body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       }
-      .bus-flow { stroke-dasharray: 5 11; animation: flow 2.0s linear infinite; }
+      .serif { font-family: var(--font-display); font-weight: 400; }
+      .body { font-family: var(--font-body); }
+      .mono { font-family: var(--font-mono); }
+      .well { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
+      .node-muted { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+      .node-brass { fill: var(--paper); stroke: var(--accent); stroke-width: 1.25; }
+      .path-muted { stroke: var(--rule-2); stroke-width: 1; }
+      .path-brass {
+        stroke: var(--accent);
+        stroke-width: 1.4;
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: drawPath 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .row-label { fill: var(--muted); font-size: 15px; }
+      .row-label-main { fill: var(--ink); font-size: 15px; }
+      .node-text-dim { fill: var(--muted); font-size: 12px; }
+      .node-text-brass { fill: var(--ink); font-size: 12.5px; }
+      .brass-note { fill: var(--accent); font-size: 12px; }
+      .caption { fill: var(--muted); font-size: 12px; }
+      .col-head { fill: var(--ink); font-size: 13.5px; font-weight: 500; }
+      .col-copy { fill: var(--muted); font-size: 12px; }
+      .col-code { fill: var(--ink-2); font-size: 11px; }
+      .sep { stroke: var(--rule); stroke-width: 1; }
+      @keyframes drawPath {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .path-brass { animation: none; }
+      }
     </style>
 
-    <linearGradient id="panelBg" x1="0" y1="0" x2="900" y2="356" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070A11"/>
-      <stop offset="100%" stop-color="#0B0F19"/>
-    </linearGradient>
+    <pattern id="blueprintGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(245, 242, 248, 0.045)" stroke-width="1"/>
+    </pattern>
   </defs>
 
-  <!-- Outer Frame -->
-  <rect x="0.75" y="0.75" width="898.5" height="354.5" rx="12" fill="url(#panelBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <!-- Single Well Containment Layer -->
+  <rect x="0.5" y="0.5" width="899" height="333" rx="10" class="well"/>
+  <!-- Blueprint grid confined exclusively to the diagram band -->
+  <rect x="1" y="1" width="898" height="196" rx="9.5" fill="url(#blueprintGrid)"/>
 
-  <!-- Exact Bus Connectors With Terminal Pads -->
-  <path d="M294 92 H318" stroke="#283548" stroke-width="1.2"/>
-  <path d="M294 92 H318" stroke="#F97316" stroke-width="1.6" class="bus-flow"/>
-  <circle cx="294" cy="92" r="2.2" fill="#F97316"/>
-  <circle cx="318" cy="92" r="2.2" fill="#F97316"/>
+  <!-- Path 1: Layered Bloat -->
+  <text x="40" y="56" class="serif row-label">layered bloat</text>
+  <line x1="320" y1="51" x2="700" y2="51" class="path-muted"/>
 
-  <path d="M294 260 H318" stroke="#283548" stroke-width="1.2"/>
-  <path d="M294 260 H318" stroke="#10B981" stroke-width="1.6" class="bus-flow"/>
-  <circle cx="294" cy="260" r="2.2" fill="#10B981"/>
-  <circle cx="318" cy="260" r="2.2" fill="#10B981"/>
+  <rect x="192" y="34" width="128" height="34" rx="6" class="node-muted"/>
+  <text x="256" y="55" class="mono node-text-dim" text-anchor="middle">thin wrappers</text>
 
-  <path d="M454 164 V184" stroke="#283548" stroke-width="1.2"/>
-  <path d="M454 164 V184" stroke="#38BDF8" stroke-width="1.5" class="bus-flow"/>
-  <circle cx="454" cy="164" r="2.2" fill="#38BDF8"/>
-  <circle cx="454" cy="184" r="2.2" fill="#38BDF8"/>
+  <rect x="342" y="34" width="136" height="34" rx="6" class="node-muted"/>
+  <text x="410" y="55" class="mono node-text-dim" text-anchor="middle">virtual overhead</text>
 
-  <path d="M744 164 V184" stroke="#283548" stroke-width="1.2"/>
-  <path d="M744 164 V184" stroke="#FB923C" stroke-width="1.5" class="bus-flow"/>
-  <circle cx="744" cy="164" r="2.2" fill="#FB923C"/>
-  <circle cx="744" cy="184" r="2.2" fill="#FB923C"/>
+  <rect x="500" y="34" width="136" height="34" rx="6" class="node-muted"/>
+  <text x="568" y="55" class="mono node-text-dim" text-anchor="middle">unbounded state</text>
 
-  <!-- MODULE 01 (Tall Left Spine) -->
-  <g transform="translate(20, 20)">
-    <rect x="0" y="0" width="274" height="316" rx="9" fill="#0C111D" stroke="#1F2937" stroke-width="1"/>
-    <rect x="0" y="14" width="3" height="28" rx="1.5" fill="#F97316"/>
+  <rect x="658" y="34" width="148" height="34" rx="6" class="node-muted"/>
+  <text x="732" y="55" class="mono node-text-dim" text-anchor="middle">opaque failures</text>
 
-    <!-- Minimal CPU Chip Glyph -->
-    <g transform="translate(238, 18)">
-      <rect x="2" y="2" width="14" height="14" rx="2.5" stroke="#475569" stroke-width="1.2"/>
-      <rect x="6" y="6" width="6" height="6" rx="1" fill="#F97316" fill-opacity="0.9"/>
+  <!-- Path 2: Direct Vertical Ownership (Clean Gap Around Centered Note) -->
+  <text x="40" y="124" class="serif row-label-main">direct vertical</text>
+  <line x1="320" y1="119" x2="386" y2="119" class="path-brass"/>
+  <line x1="612" y1="119" x2="658" y2="119" class="path-brass"/>
+
+  <rect x="192" y="102" width="128" height="34" rx="6" class="node-brass"/>
+  <text x="256" y="123" class="mono node-text-brass" text-anchor="middle">kernel &amp; os</text>
+
+  <text x="499" y="123" class="mono brass-note" text-anchor="middle">bounded lifetimes, private</text>
+
+  <rect x="658" y="102" width="148" height="34" rx="6" class="node-brass"/>
+  <text x="732" y="123" class="mono node-text-brass" text-anchor="middle">verified release</text>
+
+  <text x="40" y="174" class="body caption">
+    Each layer answers directly to the hardware, memory budget, and contract beneath it.
+  </text>
+
+  <line x1="40" y1="198" x2="860" y2="198" class="sep"/>
+
+  <!-- Four Borderless Keylined Columns With Generous Gutters (205px pitch, 18px side padding) -->
+  <g transform="translate(40, 224)">
+    <text x="0" y="0" class="body col-head">bare metal &amp; core</text>
+    <text x="0" y="22" class="mono col-code">C, C++, Rust, C#</text>
+    <text x="0" y="44" class="body col-copy">RAII lifetimes, POSIX IPC,</text>
+    <text x="0" y="60" class="body col-copy">lean compiled daemons.</text>
+
+    <line x1="200" y1="-10" x2="200" y2="82" class="sep"/>
+
+    <g transform="translate(216, 0)">
+      <text x="0" y="0" class="body col-head">mobile internals</text>
+      <text x="0" y="22" class="mono col-code">Flutter, Dart, Android NDK</text>
+      <text x="0" y="44" class="body col-copy">Accessibility hooks, ADB</text>
+      <text x="0" y="60" class="body col-copy">telemetry, isolate survival.</text>
     </g>
 
-    <text x="18" y="28" fill="#64748B" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4">RUNTIME FOUNDATION</text>
-    <text x="18" y="50" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Systems &amp; Core Runtimes</text>
+    <line x1="414" y1="-10" x2="414" y2="82" class="sep"/>
 
-    <line x1="18" y1="66" x2="256" y2="66" stroke="#1E293B" stroke-width="1"/>
-
-    <text x="18" y="90" fill="#94A3B8" class="sans" font-size="12">Bare-metal services, native workers,</text>
-    <text x="18" y="107" fill="#94A3B8" class="sans" font-size="12">memory-bounded daemons, and</text>
-    <text x="18" y="124" fill="#94A3B8" class="sans" font-size="12">low-latency IPC bridges.</text>
-
-    <!-- Structured Spec Key-Values -->
-    <g transform="translate(18, 148)">
-      <rect x="0" y="0" width="238" height="36" rx="6" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
-      <text x="11" y="14" fill="#64748B" class="mono" font-size="8.5" font-weight="700" letter-spacing="0.8">LANGUAGES</text>
-      <text x="11" y="28" fill="#F97316" class="mono" font-size="10.5" font-weight="600">C · C++ · Rust · C#</text>
-
-      <rect x="0" y="45" width="238" height="36" rx="6" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
-      <text x="11" y="59" fill="#64748B" class="mono" font-size="8.5" font-weight="700" letter-spacing="0.8">TARGET ENVIRONMENTS</text>
-      <text x="11" y="73" fill="#E2E8F0" class="mono" font-size="10.5">Linux · POSIX · Win32 · systemd</text>
-
-      <rect x="0" y="90" width="238" height="36" rx="6" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
-      <text x="11" y="104" fill="#64748B" class="mono" font-size="8.5" font-weight="700" letter-spacing="0.8">INVARIANTS</text>
-      <text x="11" y="118" fill="#CBD5E1" class="mono" font-size="10">RAII lifetimes · Minimal deps</text>
+    <g transform="translate(430, 0)">
+      <text x="0" y="0" class="body col-head">agent orchestration</text>
+      <text x="0" y="22" class="mono col-code">MCP, Python, DuckDB</text>
+      <text x="0" y="44" class="body col-copy">Static AST gates, local state,</text>
+      <text x="0" y="60" class="body col-copy">isolated cloud GPU workers.</text>
     </g>
 
-    <circle cx="22" cy="297" r="2.5" fill="#10B981"/>
-    <text x="31" y="300" fill="#64748B" class="mono" font-size="9.5" letter-spacing="0.6">REPOSITORIES: PRIVATE</text>
-  </g>
+    <line x1="628" y1="-10" x2="628" y2="82" class="sep"/>
 
-  <!-- MODULE 02 (Top-Right Wide) -->
-  <g transform="translate(318, 20)">
-    <rect x="0" y="0" width="562" height="144" rx="9" fill="#0C111D" stroke="#1F2937" stroke-width="1"/>
-    <rect x="0" y="14" width="3" height="28" rx="1.5" fill="#10B981"/>
-
-    <text x="18" y="28" fill="#64748B" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4">CONTROL PLANE // VERIFICATION</text>
-    <text x="544" y="28" fill="#10B981" class="mono" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="end">MODEL-AGNOSTIC</text>
-    <text x="18" y="50" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Autonomous Agent Control Planes &amp; Sandboxes</text>
-
-    <line x1="18" y1="64" x2="544" y2="64" stroke="#1E293B" stroke-width="1"/>
-
-    <g transform="translate(18, 84)">
-      <text x="0" y="0" fill="#E2E8F0" class="sans" font-size="12" font-weight="600">Orchestration &amp; Grounding</text>
-      <text x="0" y="19" fill="#94A3B8" class="sans" font-size="11.5">MCP stdio/HTTP servers, AST static checks,</text>
-      <text x="0" y="35" fill="#94A3B8" class="sans" font-size="11.5">indexed context graphs, DuckDB &amp; SQLite.</text>
+    <g transform="translate(644, 0)">
+      <text x="0" y="0" class="body col-head">surfaces &amp; motion</text>
+      <text x="0" y="22" class="mono col-code">TypeScript, React 19, Skia</text>
+      <text x="0" y="44" class="body col-copy">Tokenized dark UIs, GSAP,</text>
+      <text x="0" y="60" class="body col-copy">FFmpeg &amp; vector pipelines.</text>
     </g>
-
-    <line x1="292" y1="74" x2="292" y2="128" stroke="#1E293B" stroke-width="1"/>
-
-    <g transform="translate(310, 84)">
-      <text x="0" y="0" fill="#E2E8F0" class="sans" font-size="12" font-weight="600">Runtime &amp; Batch Compute</text>
-      <text x="0" y="19" fill="#94A3B8" class="sans" font-size="11.5">Python 3.11+, Node 24, Docker isolation,</text>
-      <text x="0" y="35" fill="#94A3B8" class="sans" font-size="11.5">FFmpeg pipelines &amp; serverless GPU workers.</text>
-    </g>
-  </g>
-
-  <!-- MODULE 03 (Bottom-Center) -->
-  <g transform="translate(318, 184)">
-    <rect x="0" y="0" width="272" height="152" rx="9" fill="#0C111D" stroke="#1F2937" stroke-width="1"/>
-    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#38BDF8"/>
-
-    <!-- Minimal Device Frame Glyph -->
-    <g transform="translate(238, 17)">
-      <rect x="2" y="1" width="11" height="16" rx="2" stroke="#475569" stroke-width="1.2"/>
-      <line x1="6" y1="14" x2="9" y2="14" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-    </g>
-
-    <text x="18" y="27" fill="#64748B" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4">CLIENT RUNTIME</text>
-    <text x="18" y="48" fill="#F8FAFC" class="sans" font-size="15.5" font-weight="700">Native Mobile &amp; OS</text>
-
-    <line x1="18" y1="62" x2="254" y2="62" stroke="#1E293B" stroke-width="1"/>
-
-    <text x="18" y="83" fill="#94A3B8" class="sans" font-size="11.5">Flutter / Dart with native Android NDK</text>
-    <text x="18" y="99" fill="#94A3B8" class="sans" font-size="11.5">hooks, Accessibility interceptors, ADB</text>
-    <text x="18" y="115" fill="#94A3B8" class="sans" font-size="11.5">diagnostics &amp; OEM-resilient isolates.</text>
-
-    <text x="18" y="137" fill="#38BDF8" class="mono" font-size="9.5" font-weight="600">FLUTTER · DART · NDK · IMPELLER</text>
-  </g>
-
-  <!-- MODULE 04 (Bottom-Right) -->
-  <g transform="translate(608, 184)">
-    <rect x="0" y="0" width="272" height="152" rx="9" fill="#0C111D" stroke="#1F2937" stroke-width="1"/>
-    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#FB923C"/>
-
-    <!-- Minimal Kinetic Vector Glyph -->
-    <g transform="translate(236, 17)">
-      <path d="M2 14 L8 3 L14 14 Z" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
-      <circle cx="8" cy="3" r="1.8" fill="#FB923C"/>
-    </g>
-
-    <text x="18" y="27" fill="#64748B" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4">SURFACE &amp; MOTION</text>
-    <text x="18" y="48" fill="#F8FAFC" class="sans" font-size="15.5" font-weight="700">Web &amp; Kinetic Engines</text>
-
-    <line x1="18" y1="62" x2="254" y2="62" stroke="#1E293B" stroke-width="1"/>
-
-    <text x="18" y="83" fill="#94A3B8" class="sans" font-size="11.5">TypeScript, React 19, Next.js &amp; Skia</text>
-    <text x="18" y="99" fill="#94A3B8" class="sans" font-size="11.5">vector engines calibrated to 8–16ms</text>
-    <text x="18" y="115" fill="#94A3B8" class="sans" font-size="11.5">frame budgets and dark design tokens.</text>
-
-    <text x="18" y="137" fill="#FB923C" class="mono" font-size="9.5" font-weight="600">TS · REACT 19 · GSAP · SKIA</text>
   </g>
 </svg>

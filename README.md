@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="./hero.svg" width="100%" alt="Prrishat Sharma — Systems Architect &amp; Core Engineer" />
+<img src="./hero.svg" width="100%" alt="Prrishat Sharma, systems architect" />
 
 <br/>
 
-<img src="./architecture.svg" width="100%" alt="Systems Architecture Topology" />
+<img src="./architecture.svg" width="100%" alt="Direct vertical ownership path versus layered bloat" />
 
 <br/>
 
-<img src="./stack.svg" width="100%" alt="Engineering Standard, Infrastructure &amp; Private Posture" />
+<img src="./stack.svg" width="100%" alt="Runtime, data, and private repository register" />
 
 <br/>
 
-<sub>Prrishat Sharma · Systems Architecture &amp; Core Engineering · Active Production Kept Private</sub>
+<sub>Prrishat Sharma, systems architecture. Active production repositories are kept private.</sub>
 
 </div>
