@@ -1,17 +1,21 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./accent-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./accent-light.svg" />
+  <img alt="" src="./accent-dark.svg" width="100%" height="3" />
+</picture>
 
-<img src="./hero.svg" width="100%" alt="Prrishat Sharma, systems architect" />
+# Prrishat Sharma
 
-<br/>
+Systems architect building across low-level runtimes, Android internals, deterministic AI tooling, and fast interfaces. Active production repositories are kept private.
 
-<img src="./architecture.svg" width="100%" alt="Direct vertical ownership path versus layered bloat" />
+### Core areas
 
-<br/>
+- **Systems and runtimes:** `C`, `C++`, `Rust`, `C#`, Linux/POSIX IPC, memory-bounded daemons
+- **Mobile and OS internals:** `Flutter`, `Dart`, Android SDK/NDK, ADB diagnostics, persistent isolates
+- **AI tooling and verification:** `Python`, `MCP`, `DuckDB`, `SQLite`, static AST checks, cloud GPU workers
+- **Web and motion:** `TypeScript`, `React`, `Next.js`, `Skia`, `GSAP`, `FFmpeg`, responsive dark UI
+- **Infrastructure:** `Docker`, `Linux`, `Firebase`, `Google Cloud`, `Git`, isolated sandboxes
 
-<img src="./stack.svg" width="100%" alt="Runtime, data, and private repository register" />
+---
 
-<br/>
-
-<sub>Prrishat Sharma, systems architecture. Active production repositories are kept private.</sub>
-
-</div>
+<sub>Production applications, client systems, and automation pipelines live in private repositories.</sub>
